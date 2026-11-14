@@ -1242,10 +1242,13 @@ window.addEventListener('resize', function() {
   // Badges retard : « RETARDÉ +14 » devient « +14 », « À L'HEURE » devient « à l'heure »
   function shortTags(){
     document.querySelectorAll('.grp-h .tag').forEach(function(t){
+      // déjà raccourcie (« +1h00′ » relu donnait « +0′ ») : on ne la retraite pas
+      if(t.dataset.short && t.dataset.short === t.textContent) return;
       var raw = t.textContent, m = raw.match(/([+-]\s?\d+)/);
       var n = m ? parseInt(m[1].replace(/\s/g,''), 10) : NaN;
       var txt = m ? (n < 0 ? '−' : '+') + window.fmtDelay(n) : (/HEURE/i.test(raw) ? 'à l’heure' : raw);
       if(txt !== raw) t.textContent = txt;
+      t.dataset.short = txt;
     });
   }
   document.querySelectorAll('.grp-h .tags').forEach(function(el){
