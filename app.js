@@ -742,8 +742,9 @@ function openMenageModal(pending){
   const v2 = getVol(2);
   const col1 = document.getElementById("menageCol1");
   const col2 = document.getElementById("menageCol2");
-  if(col1) col1.style.display = isVolEmpty(v1) ? "none" : "";
-  if(col2) col2.style.display = isVolEmpty(v2) ? "none" : "";
+  const none = isVolEmpty(v1) && isVolEmpty(v2); // aucun vol rempli : on montre les deux (fenêtre vide sinon)
+  if(col1) col1.style.display = (isVolEmpty(v1) && !none) ? "none" : "";
+  if(col2) col2.style.display = (isVolEmpty(v2) && !none) ? "none" : "";
 
   // bind buttons (idempotent)
   bindMenageButtons();
@@ -843,8 +844,9 @@ function openHoldModal(pending){
   const v2 = getVol(2);
   const row1 = document.getElementById("holdRow1");
   const row2 = document.getElementById("holdRow2");
-  if(row1) row1.style.display = isVolEmpty(v1) ? "none" : "flex";
-  if(row2) row2.style.display = isVolEmpty(v2) ? "none" : "flex";
+  const none = isVolEmpty(v1) && isVolEmpty(v2); // aucun vol rempli : on montre les deux (fenêtre vide sinon)
+  if(row1) row1.style.display = (isVolEmpty(v1) && !none) ? "none" : "flex";
+  if(row2) row2.style.display = (isVolEmpty(v2) && !none) ? "none" : "flex";
 
   const b = document.getElementById("holdBackdrop");
   const m = document.getElementById("holdModal");
