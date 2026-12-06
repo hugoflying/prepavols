@@ -870,8 +870,9 @@ function submitHoldModal(){
     "2": !!document.getElementById("holdCheckbox2")?.checked,
   };
   closeHoldModal();
-  // Enchaine sur le modal Ménage, en passant hold (par vol) + prestaMode
-  openMenageModal({ docKey: p.docKey, volTarget: p.volTarget, prestaMode: p.prestaMode, hold });
+  // Ménage : Full coché d'office, plus de choix Tidy/Full (Hugo 2026-12-06) -> impression directe
+  fillAndPrint(p.docKey, p.volTarget, { mode: p.prestaMode, hold, menage: { "1": "FULL", "2": "FULL" } })
+    .catch(err => { console.error(err); alert(err?.message || String(err)); });
 }
 
 window.openHoldModal  = openHoldModal;
